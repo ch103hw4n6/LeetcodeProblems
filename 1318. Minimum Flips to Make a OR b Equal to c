@@ -1,0 +1,59 @@
+
+int* decToBin(int num);
+int minFlips(int a, int b, int c){
+    int ored, change = 0;
+    int * aArr, *bArr, * cArr, * tempA, * tempB ,* tempC;
+
+   aArr = decToBin(a); // pointer to a Arr
+    bArr = decToBin(b); // pointer to b Arr
+    cArr = decToBin(c); // pointer to c Arr
+    tempA = aArr;
+    tempB = bArr;
+    tempC = cArr;
+
+    
+
+    for(int i = 0 ; i < 32; i++){
+        if((*tempA == 0 && *tempB == 1 && *tempC == 0) || (*tempA == 1 && *tempB == 0 && *tempC == 0) || (*tempA == 0 && *tempB == 0 && *tempC == 1)){
+            change++;
+        }
+        if(*tempA == 1 && *tempB == 1 && *tempC == 0){
+            change = change + 2;
+        }
+        tempA++;
+        tempB++;
+        tempC++;
+    }
+
+
+    free(aArr);
+    free(bArr);
+    free(cArr);
+    
+    return change;
+}
+
+
+int* decToBin(int num){
+    int *arr = malloc(32*sizeof(int));
+    int *temp = arr;
+    int size = 0;
+    while(num > 0){
+        int bit = num%2;
+        *temp = bit;
+        num = num>>1;
+        size++;
+        temp++;
+    }
+
+    //pad w/ 0
+    for(size; size < 32; size++){
+        *temp = 0;
+        temp++;
+    }
+
+    return arr;
+}
+
+/* Given 3 positives numbers a, b and c. Return the minimum flips required in some bits of a and b to make ( a OR b == c ). (bitwise OR operation).
+Flip operation consists of change any single bit 1 to 0 or change the bit 0 to 1 in their binary representation. (using dynamic arrays) */
